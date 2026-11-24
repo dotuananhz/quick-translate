@@ -13,6 +13,7 @@ mod server;
 mod system_ocr;
 mod theme;
 mod tray;
+mod update;
 mod window;
 
 use backup::*;
@@ -73,6 +74,7 @@ fn main() {
         .plugin(tauri_plugin_os::init())
         .plugin(tauri_plugin_clipboard_manager::init())
         .plugin(tauri_plugin_process::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
             info!("============== Start App ==============");
             #[cfg(target_os = "macos")]
@@ -128,6 +130,7 @@ fn main() {
                 }
                 None => {}
             }
+            update::check_on_startup(app.handle().clone());
             // Loads the language models, which takes a moment.
             std::thread::spawn(init_lang_detect);
             let clipboard_monitor = match get("clipboard_monitor") {

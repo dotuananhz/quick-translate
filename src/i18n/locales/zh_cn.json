@@ -56,7 +56,8 @@
         "backup": "备份与恢复",
         "backup_hint": "将设置和历史保存为 .zip 文件，不包含 API 密钥。",
         "history": "翻译历史",
-        "links": "更多"
+        "links": "更多",
+        "updates": "更新"
     },
     "settings": {
         "api_key": "Google AI Studio API 密钥",
@@ -138,7 +139,9 @@
         "model_locked": "检查密钥后显示",
         "saved": "已保存。",
         "remove_key": "删除密钥",
-        "key_removed": "密钥已删除。"
+        "key_removed": "密钥已删除。",
+        "check_update": "启动时检查更新",
+        "check_update_hint": "有新版本时显示通知。"
     },
     "auto_copy": {
         "disable": "关闭",
@@ -225,5 +228,17 @@
         "blocked": "AI Studio 未对此内容返回文本。",
         "api": "AI Studio 错误",
         "no_models": "此密钥没有可用的 Gemini 模型。"
+    },
+    "update": {
+        "current": "版本 {{version}}",
+        "check": "检查更新",
+        "checking": "正在检查…",
+        "latest": "版本 {{version}} 已是最新。",
+        "available": "版本 {{version}} 可用。",
+        "install": "更新",
+        "downloading": "正在下载…",
+        "installing": "正在安装，应用会自动重启。",
+        "check_failed": "无法检查更新：{{reason}}",
+        "install_failed": "无法更新：{{reason}}"
     }
 }

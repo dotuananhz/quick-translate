@@ -56,7 +56,8 @@
         "backup": "Sao lưu và khôi phục",
         "backup_hint": "Cài đặt và lịch sử trong một file .zip. Không kèm API key.",
         "history": "Lịch sử dịch",
-        "links": "Thêm"
+        "links": "Thêm",
+        "updates": "Cập nhật"
     },
     "settings": {
         "api_key": "API key của Google AI Studio",
@@ -138,7 +139,9 @@
         "model_locked": "Kiểm tra key để xem danh sách",
         "saved": "Đã lưu.",
         "remove_key": "Xóa key",
-        "key_removed": "Đã xóa key."
+        "key_removed": "Đã xóa key.",
+        "check_update": "Kiểm tra cập nhật khi khởi động",
+        "check_update_hint": "Hiện thông báo khi có phiên bản mới."
     },
     "auto_copy": {
         "disable": "Tắt",
@@ -225,5 +228,17 @@
         "blocked": "AI Studio không trả về nội dung cho văn bản này.",
         "api": "Lỗi AI Studio",
         "no_models": "Key này không có model Gemini nào dùng được."
+    },
+    "update": {
+        "current": "Phiên bản {{version}}",
+        "check": "Kiểm tra cập nhật",
+        "checking": "Đang kiểm tra…",
+        "latest": "Phiên bản {{version}} là bản mới nhất.",
+        "available": "Có phiên bản {{version}}.",
+        "install": "Cập nhật",
+        "downloading": "Đang tải…",
+        "installing": "Đang cài đặt. Ứng dụng sẽ tự mở lại.",
+        "check_failed": "Không kiểm tra được cập nhật: {{reason}}",
+        "install_failed": "Không cập nhật được: {{reason}}"
     }
 }

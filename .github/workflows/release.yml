@@ -1,0 +1,87 @@
+name: Release
+
+# Push a tag such as v1.0.1 to build the installers and publish them. See README.md.
+on:
+    push:
+        tags: ['v*']
+
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - run: node scripts/release.mjs check "$TAG"
+              env:
+                  TAG: ${{ github.ref_name }}
+
+    build:
+        needs: check
+        name: ${{ matrix.target }}
+        runs-on: ${{ matrix.os }}
+        strategy:
+            matrix:
+                include:
+                    - { os: windows-latest, target: x86_64-pc-windows-msvc }
+                    - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu }
+                    - { os: macos-latest, target: aarch64-apple-darwin }
+                    - { os: macos-latest, target: x86_64-apple-darwin }
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - uses: ./.github/actions/setup
+              with:
+                  target: ${{ matrix.target }}
+
+            - run: pnpm tauri build --target "$TARGET" --config src-tauri/tauri.release.conf.json
+              shell: bash
+              env:
+                  TARGET: ${{ matrix.target }}
+                  # Signs the updates. The installers themselves are not code signed.
+                  TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+                  TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: ${{ matrix.target }}
+                  if-no-files-found: error
+                  path: |
+                      src-tauri/target/${{ matrix.target }}/release/bundle/*/*.exe
+                      src-tauri/target/${{ matrix.target }}/release/bundle/*/*.msi
+                      src-tauri/target/${{ matrix.target }}/release/bundle/*/*.dmg
+                      src-tauri/target/${{ matrix.target }}/release/bundle/*/*.app.tar.gz
+                      src-tauri/target/${{ matrix.target }}/release/bundle/*/*.AppImage
+                      src-tauri/target/${{ matrix.target }}/release/bundle/*/*.deb
+                      src-tauri/target/${{ matrix.target }}/release/bundle/*/*.rpm
+                      src-tauri/target/${{ matrix.target }}/release/bundle/*/*.sig
+
+    publish:
+        needs: build
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  path: artifacts
+
+            - run: |
+                  node scripts/release.mjs collect "$TAG" artifacts release
+                  prerelease=()
+                  case "$TAG" in *-*) prerelease=(--prerelease) ;; esac
+                  gh release create "$TAG" --verify-tag --title "Quick Translate ${TAG#v}" \
+                      --notes-file notes.md "${prerelease[@]}" release/*
+              env:
+                  TAG: ${{ github.ref_name }}
+                  GH_TOKEN: ${{ github.token }}

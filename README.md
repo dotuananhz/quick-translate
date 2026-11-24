@@ -32,6 +32,7 @@
 -   Interface in English, Vietnamese, Japanese, Korean and Simplified Chinese
 -   Backup and restore of settings and history to a local `.zip` file, without the API key
 -   Local HTTP API for other apps
+-   Checks for updates at startup and installs them from Settings > About
 
 Create an API key at [Google AI Studio](https://aistudio.google.com/apikey) and enter it under Settings > AI Studio. Check the key, choose a model from the list, then save.
 The key is stored unencrypted in the config file of the app. Text and images you process with Gemini are sent to Google.
@@ -71,6 +72,26 @@ pnpm install
 pnpm tauri dev     # run in development mode
 pnpm tauri build   # build installers into src-tauri/target/release/bundle
 ```
+
+## Releasing
+
+GitHub Actions builds every push to `main` and every pull request. A tag builds the installers for Windows, macOS and
+Linux, signs the updates and publishes a release, which installed apps then find:
+
+1. Set `version` in `package.json` and add a `## <version>` section to `CHANGELOG.md`. It becomes the release notes.
+2. Commit, then `git tag v1.0.1` and `git push origin main v1.0.1`.
+
+Once per repository, create the key that signs the updates. Keep the private key and its password: without them,
+installed apps cannot be updated anymore.
+
+```bash
+pnpm tauri signer generate -w ~/.tauri/quick-translate.key
+```
+
+Put the content of `quick-translate.key.pub` into `plugins.updater.pubkey` in `src-tauri/tauri.conf.json`. Under
+Settings > Secrets and variables > Actions, add the content of `quick-translate.key` as `TAURI_SIGNING_PRIVATE_KEY`
+and the password as `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. The installers are not code signed, so Windows and macOS
+show a warning when they are opened.
 
 ## Contributing
 

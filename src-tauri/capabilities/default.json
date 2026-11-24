@@ -40,6 +40,7 @@
         "clipboard-manager:allow-read-text",
         "clipboard-manager:allow-write-text",
         "process:allow-restart",
+        "updater:default",
         "store:default",
         "sql:default",
         "sql:allow-execute",

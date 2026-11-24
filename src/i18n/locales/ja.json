@@ -56,7 +56,8 @@
         "backup": "バックアップと復元",
         "backup_hint": "設定と履歴を .zip ファイルに保存します。API キーは含まれません。",
         "history": "翻訳履歴",
-        "links": "その他"
+        "links": "その他",
+        "updates": "更新"
     },
     "settings": {
         "api_key": "Google AI Studio の API キー",
@@ -138,7 +139,9 @@
         "model_locked": "キーを確認すると表示されます",
         "saved": "保存しました。",
         "remove_key": "キーを削除",
-        "key_removed": "キーを削除しました。"
+        "key_removed": "キーを削除しました。",
+        "check_update": "起動時に更新を確認",
+        "check_update_hint": "新しいバージョンがあると通知します。"
     },
     "auto_copy": {
         "disable": "オフ",
@@ -225,5 +228,17 @@
         "blocked": "この内容に対して AI Studio はテキストを返しませんでした。",
         "api": "AI Studio のエラー",
         "no_models": "このキーで使える Gemini モデルがありません。"
+    },
+    "update": {
+        "current": "バージョン {{version}}",
+        "check": "更新を確認",
+        "checking": "確認しています…",
+        "latest": "バージョン {{version}} は最新です。",
+        "available": "バージョン {{version}} を利用できます。",
+        "install": "更新",
+        "downloading": "ダウンロードしています…",
+        "installing": "インストールしています。アプリは自動的に再起動します。",
+        "check_failed": "更新を確認できませんでした: {{reason}}",
+        "install_failed": "更新できませんでした: {{reason}}"
     }
 }

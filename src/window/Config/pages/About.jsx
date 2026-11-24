@@ -7,6 +7,7 @@ import React from 'react';
 import { appVersion } from '@/utils/env';
 import Logo from '@/components/Logo';
 import { Section } from '../components/Settings';
+import Updater from '../components/Updater';
 
 const DEVELOPER = 'Kahald Team';
 const WEBSITE = 'kahald.com';
@@ -58,6 +59,7 @@ export default function About() {
                     </button>
                 </Info>
             </Section>
+            <Updater />
             <Section title={t('sections.links')}>
                 <Action
                     label={t('about.view_log')}

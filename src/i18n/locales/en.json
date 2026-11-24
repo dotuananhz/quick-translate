@@ -56,7 +56,8 @@
         "backup": "Backup and restore",
         "backup_hint": "Settings and history in a .zip file. The API key is not included.",
         "history": "Translation history",
-        "links": "More"
+        "links": "More",
+        "updates": "Updates"
     },
     "settings": {
         "api_key": "Google AI Studio API key",
@@ -138,7 +139,9 @@
         "model_locked": "Check the key to see models",
         "saved": "Saved.",
         "remove_key": "Remove key",
-        "key_removed": "Key removed."
+        "key_removed": "Key removed.",
+        "check_update": "Check for updates at startup",
+        "check_update_hint": "Shows a notification when there is a new version."
     },
     "auto_copy": {
         "disable": "Off",
@@ -225,5 +228,17 @@
         "blocked": "AI Studio returned no text for this content.",
         "api": "AI Studio error",
         "no_models": "This key has no usable Gemini models."
+    },
+    "update": {
+        "current": "Version {{version}}",
+        "check": "Check for updates",
+        "checking": "Checking for updates…",
+        "latest": "Version {{version}} is the latest.",
+        "available": "Version {{version}} is available.",
+        "install": "Update",
+        "downloading": "Downloading…",
+        "installing": "Installing. The app restarts by itself.",
+        "check_failed": "Could not check for updates: {{reason}}",
+        "install_failed": "Could not update: {{reason}}"
     }
 }

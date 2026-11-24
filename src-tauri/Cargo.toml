@@ -4,6 +4,7 @@ version = "1.0.0"
 description = "Translation and OCR for the desktop, with Gemini"
 authors = ["Quick Translate contributors"]
 license = "GPL-3.0-only"
+repository = "https://github.com/DoTuanAnh1906/quick-translate"
 edition = "2024"
 rust-version = "1.85"
 
@@ -44,6 +45,7 @@ tauri-plugin-process = "2"
 tauri-plugin-http = "2"
 tauri-plugin-shell = "2"
 tauri-plugin-dialog = "2"
+tauri-plugin-updater = "2"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 macos-accessibility-client = "0.0.1"
