@@ -150,7 +150,7 @@ export default function AiStudio() {
             <Row k='model'>
                 {models ? (
                     <Choice
-                        className='max-w-72 shrink-0'
+                        className='max-w-[70%] shrink-0'
                         label={t('settings.model')}
                         placeholder={t('settings.choose_model')}
                         value={model}
