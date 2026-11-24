@@ -33,5 +33,5 @@ jobs:
 
             - run: pnpm build
 
-            - run: cargo check --locked
+            - run: cargo build --locked
               working-directory: src-tauri
