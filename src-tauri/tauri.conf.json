@@ -61,7 +61,7 @@
     },
     "plugins": {
         "updater": {
-            "pubkey": "",
+            "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEVFMzkxMjhCNzNBQ0RDMjIKUldRaTNLeHppeEk1N2xYbVdwYUVxbG4wQk96cU1GV25aamFOa005ekprd0tXZ3F0ZE5CZUNSdUkK",
             "endpoints": ["https://github.com/DoTuanAnh1906/quick-translate/releases/latest/download/latest.json"],
             "requireSignedVersion": true,
             "windows": {
