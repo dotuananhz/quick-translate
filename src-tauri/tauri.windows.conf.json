@@ -1,0 +1,26 @@
+{
+    "bundle": {
+        "windows": {
+            "certificateThumbprint": null,
+            "digestAlgorithm": "sha256",
+            "timestampUrl": "",
+            "webviewInstallMode": {
+                "silent": true,
+                "type": "embedBootstrapper"
+            },
+            "nsis": {
+                "displayLanguageSelector": true,
+                "installerIcon": "icons/icon.ico",
+                "installMode": "perMachine",
+                "languages": [
+                    "English",
+                    "Vietnamese",
+                    "Japanese",
+                    "Korean",
+                    "SimpChinese"
+                ]
+            }
+        },
+        "licenseFile": "../LICENSE"
+    }
+}
