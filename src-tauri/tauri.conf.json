@@ -1,6 +1,6 @@
 {
     "$schema": "https://schema.tauri.app/config/2",
-    "productName": "quick-translate",
+    "productName": "Quick Translate",
     "mainBinaryName": "quick-translate",
     "version": "../package.json",
     "identifier": "com.quick-translate.desktop",
@@ -33,6 +33,7 @@
     "bundle": {
         "active": true,
         "category": "Utility",
+        "publisher": "Kahald Team",
         "copyright": "GPL-3.0-only",
         "targets": "all",
         "macOS": {

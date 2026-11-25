@@ -51,10 +51,10 @@ function collect() {
         const files = readdirSync(folder, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile());
         for (const { name, parentPath } of files) {
             if (name.endsWith('.sig')) continue;
-            // The file name of the macOS update lacks the version and the architecture.
+            // No spaces in links. The file name of the macOS update lacks the version and the architecture.
             const published = name.endsWith('.app.tar.gz')
                 ? `quick-translate_${version}_${target.split('-', 1)[0]}.app.tar.gz`
-                : name;
+                : name.replace('Quick Translate', 'quick-translate');
             copyFileSync(join(parentPath, name), join(output, published));
             const type = Object.keys(types).find((extension) => name.endsWith(extension));
             if (!type || !files.some((file) => file.name === `${name}.sig`)) continue;

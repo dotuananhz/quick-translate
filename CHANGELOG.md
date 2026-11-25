@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-11-26)
+
+- The installed app is named Quick Translate instead of quick-translate; updating replaces the old entry and shortcuts
+
 ## 1.0.0 (2026-11-25)
 
 - Translation with Gemini, using an API key from Google AI Studio

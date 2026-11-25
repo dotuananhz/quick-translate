@@ -60,10 +60,12 @@ fn main() {
                 .level(log::LevelFilter::Debug)
                 .build(),
         )
-        .plugin(tauri_plugin_autostart::init(
-            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
-            Some(vec![]),
-        ))
+        // The name of 1.0.0, so that autostart stays on. windows/hooks.nsh removes the entry.
+        .plugin(
+            tauri_plugin_autostart::Builder::new()
+                .app_name("quick-translate")
+                .build(),
+        )
         .plugin(tauri_plugin_sql::Builder::default().build())
         .plugin(tauri_plugin_store::Builder::default().build())
         .plugin(tauri_plugin_shell::init())

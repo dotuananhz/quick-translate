@@ -4,6 +4,7 @@ use log::{info, warn};
 use serde_json::{Value, json};
 use std::sync::Arc;
 use tauri::{Manager, Wry};
+use tauri_plugin_autostart::ManagerExt;
 use tauri_plugin_store::{Store, StoreBuilder};
 
 pub struct StoreWrapper(pub Arc<Store<Wry>>);
@@ -29,7 +30,7 @@ pub fn init_config(app: &mut tauri::App) {
 
 /// App languages that have a translation.
 pub const APP_LANGUAGES: [&str; 5] = ["en", "vi", "ja", "ko", "zh_cn"];
-const SCHEMA_VERSION: i64 = 2;
+const SCHEMA_VERSION: i64 = 3;
 
 /// The system language when the app has it, English otherwise.
 pub fn default_app_language() -> &'static str {
@@ -56,7 +57,24 @@ pub fn migrate() {
         return;
     }
     info!("Migrate config from schema {}", version);
-    // Version 2: one API key for translation and OCR instead of service lists and plugins.
+    if version < 2 {
+        migrate_services(store);
+    }
+    // Version 3: the app was renamed, and with that its folder.
+    let autostart = APP.get().unwrap().autolaunch();
+    if autostart.is_enabled().unwrap_or(false) {
+        if let Err(e) = autostart.enable() {
+            warn!("Failed to update autostart: {}", e);
+        }
+    }
+    store.set("schema_version", json!(SCHEMA_VERSION));
+    if let Err(e) = store.save() {
+        warn!("Failed to save migrated config: {}", e);
+    }
+}
+
+fn migrate_services(store: &Store<Wry>) {
+    // One API key for translation and OCR instead of service lists and plugins.
     for key in store.keys() {
         if key.starts_with("geminipro") || key.starts_with("gemini_ocr") {
             let old_key = store
@@ -88,10 +106,6 @@ pub fn migrate() {
         .is_some_and(|v| APP_LANGUAGES.contains(&v));
     if !known {
         store.delete("app_language");
-    }
-    store.set("schema_version", json!(SCHEMA_VERSION));
-    if let Err(e) = store.save() {
-        warn!("Failed to save migrated config: {}", e);
     }
 }
 

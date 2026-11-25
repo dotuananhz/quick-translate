@@ -8,17 +8,15 @@
                 "silent": true,
                 "type": "embedBootstrapper"
             },
+            "wix": {
+                "upgradeCode": "27cc745f-fe2c-5116-a812-7e110b6db86e"
+            },
             "nsis": {
+                "installerHooks": "windows/hooks.nsh",
                 "displayLanguageSelector": true,
                 "installerIcon": "icons/icon.ico",
                 "installMode": "perMachine",
-                "languages": [
-                    "English",
-                    "Vietnamese",
-                    "Japanese",
-                    "Korean",
-                    "SimpChinese"
-                ]
+                "languages": ["English", "Vietnamese", "Japanese", "Korean", "SimpChinese"]
             }
         },
         "licenseFile": "../LICENSE"
