@@ -9,7 +9,9 @@
                 "type": "embedBootstrapper"
             },
             "wix": {
-                "upgradeCode": "27cc745f-fe2c-5116-a812-7e110b6db86e"
+                "upgradeCode": "27cc745f-fe2c-5116-a812-7e110b6db86e",
+                "fragmentPaths": ["windows/remove-old-shortcuts.wxs"],
+                "componentRefs": ["RemoveOldShortcuts"]
             },
             "nsis": {
                 "installerHooks": "windows/hooks.nsh",

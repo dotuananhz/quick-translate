@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Version 1.0.0 was named "quick-translate". The MSI keeps the shortcuts of the version it upgrades, which would
+     leave shortcuts of the old name pointing to a removed program. -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <Fragment>
+        <DirectoryRef Id="ProgramMenuFolder">
+            <Directory Id="OldProgramsFolder" Name="quick-translate" />
+        </DirectoryRef>
+        <DirectoryRef Id="DesktopFolder">
+            <Component Id="RemoveOldShortcuts" Guid="0f3b8a52-6d1e-4c7a-9b2f-5e8d4c1a7b30">
+                <RemoveFile Id="OldDesktopShortcut" Name="quick-translate.lnk" On="install" />
+                <RemoveFile Id="OldProgramsShortcuts" Directory="OldProgramsFolder" Name="*.lnk" On="install" />
+                <RemoveFolder Id="OldProgramsFolder" Directory="OldProgramsFolder" On="install" />
+                <RegistryValue Root="HKCU" Key="Software\Kahald Team\Quick Translate" Name="Old Shortcuts Removed" Type="integer" Value="1" KeyPath="yes" />
+            </Component>
+        </DirectoryRef>
+    </Fragment>
+</Wix>
