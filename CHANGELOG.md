@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 (2026-11-27)
+
+- New app icon: a white mark on a black tile, clear on light and dark backgrounds
+- Updates install silently and reopen the app, without showing the installer
+
 ## 1.0.1 (2026-11-26)
 
 - The installed app is named Quick Translate instead of quick-translate; updating replaces the old entry and shortcuts

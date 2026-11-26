@@ -1,15 +1,15 @@
-//! Keeps the tray and window icons readable: dark on a light taskbar, light on a dark one.
-//! macOS recolors its template tray icon itself and has no window icons.
+//! Keeps the tray icon readable: dark on a light taskbar, light on a dark one. Windows use the app icon,
+//! a white mark on a black tile, which shows on both. macOS recolors its template tray icon itself.
 
 #[cfg(not(target_os = "macos"))]
-pub use adaptive::{apply, apply_to_window, tray_icon, watch};
+pub use adaptive::{apply, tray_icon, watch};
 
 #[cfg(not(target_os = "macos"))]
 mod adaptive {
     use crate::tray::TRAY_ID;
     use log::warn;
     use tauri::image::Image;
-    use tauri::{AppHandle, Manager, WebviewWindow, include_image};
+    use tauri::{AppHandle, include_image};
 
     pub fn tray_icon(app: &AppHandle) -> Image<'static> {
         if super::taskbar_is_light(app) {
@@ -19,33 +19,16 @@ mod adaptive {
         }
     }
 
-    fn window_icon(app: &AppHandle) -> Image<'static> {
-        if super::taskbar_is_light(app) {
-            include_image!("icons/mark-dark-64.png")
-        } else {
-            include_image!("icons/mark-light-64.png")
-        }
-    }
-
-    pub fn apply_to_window(window: &WebviewWindow) {
-        if let Err(e) = window.set_icon(window_icon(window.app_handle())) {
-            warn!("Failed to set window icon: {}", e);
-        }
-    }
-
-    /// Set the icons that match the current taskbar color.
+    /// Set the tray icon that matches the current taskbar color.
     pub fn apply(app: &AppHandle) {
         if let Some(tray) = app.tray_by_id(TRAY_ID) {
             if let Err(e) = tray.set_icon(Some(tray_icon(app))) {
                 warn!("Failed to set tray icon: {}", e);
             }
         }
-        for window in app.webview_windows().values() {
-            apply_to_window(window);
-        }
     }
 
-    /// Update the icons whenever the taskbar color changes.
+    /// Update the tray icon whenever the taskbar color changes.
     #[cfg(target_os = "windows")]
     pub fn watch(app: &AppHandle) {
         use super::registry;
