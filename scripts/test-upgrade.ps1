@@ -2,6 +2,8 @@
 # installers, and checks that nothing of the old name "quick-translate" is left.
 param([Parameter(Mandatory)] [string]$Old, [Parameter(Mandatory)] [string]$New)
 $ErrorActionPreference = 'Stop'
+# Log of a public repository needs a sign-in, annotations do not: report every line as one.
+trap { Write-Host "::error::$_ at line $($_.InvocationInfo.ScriptLineNumber)"; break }
 
 $uninstall = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall'
 $menu = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs"
@@ -10,7 +12,7 @@ $failed = 0
 
 function Assert-That([string]$What, [bool]$Value) {
     Write-Host ('  {0} {1}' -f $(if ($Value) { 'ok  ' } else { 'FAIL' }), $What)
-    if (-not $Value) { $script:failed++ }
+    if (-not $Value) { $script:failed++; Write-Host "::error::$What" }
 }
 function Invoke-Installer([string]$File, [string[]]$Options) {
     $p = Start-Process -FilePath $File -ArgumentList $Options -Wait -PassThru
@@ -19,6 +21,7 @@ function Invoke-Installer([string]$File, [string[]]$Options) {
 function Get-Apps {
     @(Get-ChildItem $uninstall | Get-ItemProperty | Where-Object { $_.DisplayName -match '^quick.translate$' })
 }
+function Write-Note([string]$Text) { Write-Host "::notice::$Text" }
 function Assert-Only([string]$Name) {
     $apps = Get-Apps
     Assert-That "one installed app ($($apps.DisplayName -join ', '))" ($apps.Count -eq 1)
@@ -28,8 +31,8 @@ function Assert-Only([string]$Name) {
 function Assert-Upgraded {
     Assert-Only 'Quick Translate'
     Assert-That 'old folder removed' (-not (Test-Path "$env:ProgramFiles\quick-translate\quick-translate.exe"))
-    $links = @(Get-ChildItem $menu, "$env:PUBLIC\Desktop" -Recurse -Filter *.lnk | Where-Object Name -Match '^quick.translate')
-    Write-Host "  shortcuts: $($links.FullName -join ', ')"
+    $links = @(Get-ChildItem $menu, "$env:PUBLIC\Desktop" -Recurse -ErrorAction SilentlyContinue -Filter *.lnk | Where-Object Name -Match '^quick.translate')
+    Write-Note "shortcuts: $($links.FullName -join ', ')"
     Assert-That 'old shortcuts removed' (@($links | Where-Object BaseName -CEQ 'quick-translate').Count -eq 0)
     Assert-That 'new start menu shortcut' (@($links | Where-Object { $_.BaseName -CEQ 'Quick Translate' -and $_.FullName.StartsWith($menu) }).Count -eq 1)
 }
@@ -40,7 +43,7 @@ $newSetup = (Get-ChildItem $New -Recurse -Filter *-setup.exe).FullName
 $newMsi = (Get-ChildItem $New -Recurse -Filter *.msi).FullName
 
 foreach ($options in @('/S', '/UPDATE'), @('/S')) {
-    Write-Host "NSIS upgrade: $options"
+    Write-Note "NSIS upgrade: $options"
     Invoke-Installer $oldSetup '/S'
     Assert-Only 'quick-translate'
     New-ItemProperty $run 'quick-translate' -Value 'test' -Force | Out-Null
@@ -54,7 +57,7 @@ foreach ($options in @('/S', '/UPDATE'), @('/S')) {
     Assert-That 'autostart removed' ($null -eq (Get-ItemProperty $run).'quick-translate')
 }
 
-Write-Host 'MSI upgrade'
+Write-Note "MSI upgrade"
 Invoke-Installer msiexec.exe '/i', "`"$oldMsi`"", '/qn'
 Assert-Only 'quick-translate'
 Invoke-Installer msiexec.exe '/i', "`"$newMsi`"", '/qn'
