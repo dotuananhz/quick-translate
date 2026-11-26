@@ -4,6 +4,7 @@
 
 - New app icon: the mark in blue, also in the tray, instead of pale grey
 - Updates install silently and reopen the app, without showing the installer
+- The installers that updates download are removed at the next start
 
 ## 1.0.1 (2026-11-26)
 

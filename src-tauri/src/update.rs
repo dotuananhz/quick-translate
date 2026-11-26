@@ -30,8 +30,31 @@ fn message(language: &str, version: &str) -> (String, &'static str) {
     }
 }
 
+/// The updater leaves the downloaded installer in the temp folder, in a folder named
+/// "<app name>-<version>-updater-<random>", because the app exits while it installs.
+/// Removes those of earlier updates; one still in use stays until the next start.
+fn remove_old_installers(app: &AppHandle) {
+    let names = [app.package_info().name.as_str(), "quick-translate"];
+    let Ok(entries) = std::fs::read_dir(std::env::temp_dir()) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let ours = names
+            .iter()
+            .any(|app| name.starts_with(&format!("{app}-")) && name.contains("-updater-"));
+        if ours && entry.path().is_dir() {
+            match std::fs::remove_dir_all(entry.path()) {
+                Ok(()) => info!("Removed old installer {}", name),
+                Err(e) => warn!("Could not remove old installer {}: {}", name, e),
+            }
+        }
+    }
+}
+
 /// Looks for a new version in the background and tells the user. Never installs anything.
 pub fn check_on_startup(app: AppHandle) {
+    remove_old_installers(&app);
     if get("check_update").and_then(|v| v.as_bool()) == Some(false) {
         return;
     }
