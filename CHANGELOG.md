@@ -2,7 +2,7 @@
 
 ## 1.0.2 (2026-11-27)
 
-- App icon in black with a white outline, clear on light and dark backgrounds instead of pale grey
+- App icon in black on a transparent background instead of pale grey
 - Updates install silently and reopen the app, without showing the installer
 
 ## 1.0.1 (2026-11-26)
