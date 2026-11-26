@@ -10,7 +10,7 @@ use tauri::tray::{TrayIcon, TrayIconBuilder, TrayIconEvent};
 use tauri::{AppHandle, Emitter, Manager, Wry};
 use tauri_plugin_global_shortcut::GlobalShortcutExt;
 
-pub const TRAY_ID: &str = "main";
+const TRAY_ID: &str = "main";
 
 /// Tray menu labels, in this order:
 /// input_translate, clipboard_monitor, auto_copy (submenu), copy_source, copy_target,
@@ -100,19 +100,13 @@ fn tray_labels(language: &str) -> Labels {
 
 /// Create the tray icon once at startup. `update_tray` fills in the menu.
 pub fn create_tray(app: &AppHandle) -> tauri::Result<TrayIcon> {
+    // The app icon, the same on every platform and taskbar color.
     let mut builder = TrayIconBuilder::with_id(TRAY_ID)
         .show_menu_on_left_click(cfg!(not(target_os = "windows")))
         .on_menu_event(tray_menu_event_handler)
         .on_tray_icon_event(tray_icon_event_handler);
-    #[cfg(target_os = "macos")]
-    {
-        builder = builder
-            .icon(tauri::include_image!("icons/tray-template.png"))
-            .icon_as_template(true);
-    }
-    #[cfg(not(target_os = "macos"))]
-    {
-        builder = builder.icon(crate::theme::tray_icon(app));
+    if let Some(icon) = app.default_window_icon() {
+        builder = builder.icon(icon.clone());
     }
     builder.build(app)
 }

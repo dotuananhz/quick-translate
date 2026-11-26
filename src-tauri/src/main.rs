@@ -11,7 +11,6 @@ mod lang_detect;
 mod screenshot;
 mod server;
 mod system_ocr;
-mod theme;
 mod tray;
 mod update;
 mod window;
@@ -101,11 +100,6 @@ fn main() {
             app.manage(StringWrapper(Mutex::new("".to_string())));
             // Create Tray Icon and Menu
             create_tray(app.handle())?;
-            #[cfg(not(target_os = "macos"))]
-            {
-                theme::apply(app.handle());
-                theme::watch(app.handle());
-            }
             update_tray(app.handle().clone(), "".to_string(), "".to_string());
             // Start http server
             start_server();
