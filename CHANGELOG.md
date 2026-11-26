@@ -2,7 +2,7 @@
 
 ## 1.0.2 (2026-11-27)
 
-- New app icon: a white mark on a blue tile, also in the tray, instead of pale grey
+- New app icon: the mark in blue, also in the tray, instead of pale grey
 - Updates install silently and reopen the app, without showing the installer
 
 ## 1.0.1 (2026-11-26)
